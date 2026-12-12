@@ -1,0 +1,136 @@
+J.A.R.V.I.S 1.0.0 - KURULUM (3 ADIM)
+
+1) GitHub'dan "Code > Download ZIP" ile indir (ya da git clone), ZIP'e sag tik > "Tümünü ayıkla".
+   Klasörü istediğin yere koy (örn. Masaüstü). ZIP'in İÇİNDEN çalıştırma!
+2) "KURULUM.bat" dosyasına çift tıkla. İlk seferde bir kez çalışır
+   (Python gerekir: python.org, kurarken "Add to PATH" işaretli olsun; yoksa winget ile kurmayı SORAR).
+   Kurucu hangi paketlerin neden gerektiğini gösterir ve her grup için ONAY ister; sormadan hiçbir şey indirmez.
+   Sonradan: Jarvis'e "kurulum" yaz (eksikleri listeler) ya da "kurulum başlat" (kurucu penceresi açılır).
+3) Her gün "BASLAT.bat" dosyasına çift tıkla. Bitti.
+
+NOT: (İlk kurulumda gemini_key.txt dosyası varsa) Gemini anahtarı KURULUM ile C:\Users\<sen>\.jarvis\gemini_key.txt dosyasına
+taşınır, klasörden silinir. Kodun içinde anahtar yoktur.
+
+OLLAMA (isteğe bağlı): ollama.com'dan kur, sonra komut satırına:
+   ollama pull qwen3:14b
+   ollama pull qwen3-vl:8b-instruct
+Ollama yoksa Gemini kullanılır.
+
+YENİ ÖZELLİKLER (Jarvis'e yaz veya söyle):
+ - İNGİLİZCE MOD           : "speak english" → her şey İngilizce olur (cevaplar, ses, mikrofon, telefon sayfası, yardım);
+                              "what time is it", "open chrome", "volume up" gibi İngilizce komutlar anlaşılır.
+                              "türkçe konuş" → geri döner  |  "dil durum" → durum.
+                              Yerleşik tablo internetsiz çalışır; tabloda olmayan cevaplar için Gemini/Groq anahtarı gerekir
+                              (yoksa o cevaplar Türkçe kalır).
+ - görev <metin>            : ajan görevi (araştırma/ekran/web/dosya otomatik seçilir)
+ - ekran: <iş>              : ekrana bakıp insan gibi tıklar/yazar
+ - Web ajanı                : "görev youtube'da lofi ara" (Playwright tarayıcı)
+ - Zamanlı görev            : "her gün 09:00'da <görev>", "yarın 18:00'de ..."
+ - Sabah özeti              : zamanlı görev olarak kurulabilir
+ - Dosya ajanı              : "indirilenleri düzenle", "en büyük dosyalarım",
+                              "son dosya işlemini geri al" (hiçbir şey silinmez)
+ - Telefon bildirimi (ntfy) : yardım merkezinden ayarla; görev/onay telefona gelir
+ - Hafıza sayfası           : Görev Merkezi'nde bilgileri ekle/sil, konuşma temizle
+ - Öğrenme (yerel hafıza):
+     "kısaca anlat <konu>"        : kısa cevap + "kaydedeyim mi?" → evet / hayır
+     "kendi kendine öğren"        : Ollama konuları kendisi seçip kısa bilgileri hafızaya yazar
+                                    (konu vermek için: kendi kendine öğren konular: python, git)
+     "öğrenmeyi durdur"           : durdurur   |  "ne öğrendin" : listeler
+     Görev Merkezi'ndeki "Öğrenme" kartında görünür; 🤖 = modelin kendi bilgisi (doğrulanmamış), yanlışsa sil.
+     Sadece yerel Ollama kullanır (Gemini kotası harcanmaz). Kapalı Ollama = çalışmaz.
+ - TASARIM ODASI (komut: figma):
+     "figma"  → tarayıcıda oda açılır: masada 3 robot (Gemini = öğretmen, Groq + Qwen = öğrenci).
+     Görevi sayfadaki kutuya yaz (ör. mağaza kapsül görseli). Öğrenciler taslak yazıp birbirini
+     eleştirir, öğretmen Gemini TEK çağrıyla karar verip tasarımı (HTML/SVG) üretir → PNG kaydedebilirsin.
+     Sonra "daha büyük başlık" gibi değişiklik yazarsan aynı tasarımı revize eder.
+     Anahtarlar: groq key gsk_...   |   figma key figd_...   (ya da sayfadaki Anahtarlar kutusu)
+     Groq anahtarı: console.groq.com (ücretsiz). Figma anahtarı: Figma > Settings > Personal access tokens.
+     Gemini günlük sınırı: figma gemini limit 20  (aşılırsa öğretmenliği Groq/Qwen yapar)
+     NOT: Figma API tasarımı Figma'da OLUŞTURMAZ; yalnızca bağlantı verdiğin çerçeveyi OKUYUP referans alır.
+     Çıktı raster resim üretici değil, HTML/SVG tasarımdır (oyun arayüzü, kapsül, poster, mockup için uygundur).
+ - YENİ SALON (Tasarım Odası ve Unity Odası ortak): hologram masalı, şehir manzaralı toplantı salonu.
+     Üç robotun artık ayrı kişiliği ve tasarımı var:
+       Gemini = USTA (altın, haleli, öğretmen)  |  Qwen = MİMAR (mor, altıgen kafa, yerel; yapı/ölçü/doğruluk)
+       Groq   = KIVILCIM (yeşil, şimşek antenli; renk/ışık/atmosfer/sürpriz detay)
+     Salon canlıdır: düşünürken yörünge halkası ve tarama çizgisi, konuşurken ses dalgaları ve ekolayzır, konuşan robottan
+     diğerlerine veri ışınları, daktilo gibi yazılan konuşma balonları, masanın ortasında dönen hologram küp.
+     Üstteki aşama çubuğu: Taslak → Usta fikri → Karşılaştırma → Karar → (Unity'de kur) → Hazır.
+     Akış: öğrenciler taslak yazar; Usta kendi fikrini söyler; öğrenciler Usta'yı ve birbirlerini karşılaştırıp hata/kötü fikir arar; Usta nihai kararı verir.
+     (Gemini toplantı başına 2 çağrı harcar; revizyonda 1. Günlük sınır: figma gemini limit <n>.) Sol panel Gemini kotasını, sağ panel akışı gösterir.
+     Sayfada hazır fikir düğmeleri vardır (örn. "Neon uzay istasyonu", "Gece kampı").
+ - UNITY ODASI (komut: unity)  :
+     "unity"  veya  "unity <görev>"  → oda açılır (aynı 3 robot).
+     Unity'de Python betiği çalıştıran bir uzaktan kontrol olmadığı için yöntem değişti: robotlar KOD DEĞİL, JSON "sahne tarifi" yazar
+     (işlemler: zemin, sekil [küp/küre/silindir/kapsül/koni/piramit/halka/düzlem], bos [grup], isik, kamera, ortam [sis/gökyüzü],
+     parcacik, tekrar [rastgele dağıtma: orman, kaya, kristal...]). Unity'ye kurulan küçük köprü (JarvisKopru.cs) tarifi sahneye kurar.
+     Jarvis tarifi gönderdikten sonra hata çıkarsa hata mesajını öğrencilere verip düzeltir ve tekrar dener (en çok 4 deneme;
+     yarım kalan nesneler Undo ile geri alınır), sonunda köprü sahnenin ekran görüntüsünü alır ("Unity ekranı" sekmesi).
+     Hatadan çıkardığı dersleri kaydeder (unity notlar). Elle not: unity not <metin>.  Durdur: unity durdur
+     UNITY TARAFINDA BİR KEZ YAPILACAKLAR:
+       1) jarvis/unity/JarvisKopru.cs dosyasını projenin Assets/Editor/ klasörüne koy  — ya da Jarvis'e yaz:  unity kur "C:\Projeler\BenimOyun"
+          (Odadaki "Unity köprüsü" kartından da yapılır.)
+       2) Unity derlemeyi bitirince menüde  Jarvis > Köprü Penceresi  çıkar; durum "Dinliyor: 127.0.0.1:30020" olmalı. Port farklıysa: unity port <n>
+       3) Odadaki "Unity" çipi yeşil olunca robotlar sahneyi kurabilir. Köprü kurulu değilse JSON'u Köprü Penceresi'ne yapıştırabilirsin.
+     Güvenlik: tarif çalışmadan önce denetlenir ve yalnızca sabit işlemlere indirgenir (rastgele C#/dosya/ağ/silme yok, en çok 400 nesne);
+       köprü yalnızca 127.0.0.1'de dinler, ~/.jarvis/toplanti/unity/token.txt anahtarını ister, tarayıcı isteklerini ve Play modunu reddeder.
+       Her tarif tek Undo adımıdır (Ctrl+Z). Ortam/sis/gökyüzü ayarı Ctrl+Z ile geri alınmaz (Lighting penceresinden değiştirilir).
+     Malzemeler Assets/JarvisTasarim/Materyaller içine yeni asset olarak yazılır (varolanların üstüne yazılmaz). Built-in, URP ve HDRP malzemesi seçilir
+       (HDRP'de ışık şiddetini elle ayarla). Unity 2021 LTS ve üstü varsayılır.
+     Sınır: karmaşık organik 3D model üretilemez; temel şekillerle low-poly sahneler kurulur. Animator, C# script, Terrain, hazır asset elle yapılır
+       (plan adımlarında yazar).
+ - KALICI HAFIZA (Unity ve Tasarım odası):
+     Oda her mesajda ~/.jarvis/toplanti/oturum_<mod>.json'a kaydedilir; Jarvis'ten çıkıp açınca kaldığın yerden devam edersin (konuşma, tarif, tasarım, script).
+     Her toplantı ~/.jarvis/toplanti/gecmis/ içine arşivlenir ("Geçmiş" sekmesi; komutlar: unity geçmiş / unity aç <no>).
+     "Yeni toplantı" odayı boşaltır ama önce arşivler. Robotlar son çalışmaları + notları + kararları "proje defteri" olarak görür (unity karar <metin>).
+     HİÇBİR ŞEY OTOMATİK SİLİNMEZ (notlar, dersler, geçmiş, günlük). Silmek yalnızca sende: Geçmiş'te Sil + onay, unity sil <no> onay, unity not sil <no> onay.
+     Aynı sahneyi revize edince Unity'de kopya oluşmaz: önceki "JV::<ad>" grubu yenilenir (yalnızca Jarvis'in kurduğu grup; Ctrl+Z geri alır).
+     JarvisKopru.cs güncellendi: sahne okuma (unity sahne) ve JV:: grubu için projedeki dosyayı yeniden kur:  unity kur "<proje>"
+ - UNITY EKLERİ: unity sahne (sahneyi oku) · unity iyileştir (ekran görüntüsüne bakıp iyileştir) · unity script <istek> (C# yazar, denetler, onayınla Assets/Scripts'e ekler; otomatik çalıştırılmaz)
+ - EKSTRALAR: kota (Gemini/Groq/Qwen kullanımı) · yedekle / yedekler / yedek otomatik aç (anahtarlar yedeğe girmez) · pano geçmişi aç (isteğe bağlı, varsayılan kapalı, Windows) ·
+     özet çıkar <metin|dosya> · eylem günlüğü · bilgileri doğrula (otomatik öğrenilenleri web'de kontrol) · sabah özetine Unity/proje defteri/kullanım eklendi · odada 🔊 sesli robotlar düğmesi.
+     YAPILMADI (bilerek): sürekli ekran kaydı (gizlilik/disk), ses kaydından transkript, tüm ajanlar için tam "geri al" sayfası (Unity için Ctrl+Z; dosya ajanı kendi geri alma komutunu kullanır).
+ - DOĞAL DİL: komutu aynen yazman gerekmez. Kesin eşleşme yoksa serbest cümle gerçek komuta çevrilir: önce Gemini anlar; Gemini'nin günlük sınırı dolarsa ya da istek sınırına takılırsa Groq, Groq da dolarsa yerel Qwen (Ollama) devralır. Silici komutlar sorulur. Kapat: "doğal dil kapat" · Gemini'siz: "doğal dil gemini kapat".
+ - HATA ODASI: bir hata çıkınca 3 yapay zekâ (Mimar/Groq, Kıvılcım/Qwen, Usta/Gemini) arkada konuşup nedenini bulur ve sana yazılı rapor verir; SEN onaylamadan hiçbir şey değişmez. Onaylarsan en küçük yamayı yazar, temiz kopyada Jarvis'i yükleyerek dener, yedek alıp uygular (geri alınabilir). Komutlar: "hata incele [açıklama]" · "hatalar" · "hata onayla" · "hata reddet" · "hata geri al" · "hata odası" (sayfa: /hata).
+ - SALONLAR: Görev Merkezi, Tasarım Salonu, Unity Salonu ve Hata Odası artık aynı yeni temayı kullanır (095_tema.py): üstte gezinme çubuğu, ortak renkler, HUD çerçeveli salon. Rol değişti: Groq = Mimar (öğrenci), Qwen = Kıvılcım (öğrenci, yerel), Gemini = Usta (öğretmen). Görev Merkezi'nin açılış sayfası salon kartlarını gösterir.
+ - HATIRLATICI / TAKVİM / RUTİN: "yarın 17:30'da su iç diye hatırlat", "her sabah 9'da ilaç al diye hatırlat", "hatırlatıcılar", "takvim", "ertele 10 dakika"; "rutin kaydet sabah: kota, saat kaç" → "sabah modu". Jarvis kapalıyken kaçan hatırlatma açılışta söylenir.
+ - KENDİNİ KONTROL: "kendini kontrol et" (internet, anahtarlar, Ollama, disk, parça/veri dosyaları, bekleyen hatalar); günde bir kez kendiliğinden bakar, yalnızca ciddi sorunda konuşur.
+ - EKRANA BAKMA: "ekranıma bak / bu hata ne demek": yerel görüntü modeli (ollama pull qwen3-vl:8b-instruct) ya da izninizle Gemini (görüntü Google'a gider; her seferinde sorar).
+ - MOBİL JARVİS (yeni): telefondaki sayfa artık 8 sekmeli: Sohbet · PC (PC ekranını canlı izle, PC kamerası, kumanda: ses/medya/kilitle/uygulama aç/uyku, sistem durumu, dosya gezgini) · Unity (ekran görüntüsü, görev/plan, script onayı) · Hata (teşhis/yama onayı/geri al) · Zaman (hatırlatıcılar)
+   · ESP32 · Paylaş (telefon↔PC pano, dosya, fotoğraf çek → yerel modelle açıkla, konum) · Ayar (bildirim, ev eşlemeleri, kısayol düzenleme). Komutlar: mobil bildirim aç · mobil https
+   · mobil kısayol ekle <ad> = <komut> · mobil gönder <metin> · mobil dosya gönder <yol> · mobil gelenler · mobil eve varınca <komut> · mobil konum.
+   PC SEKMESİ gizliliği: ekran izleme, kamera ve dosya gezgini VARSAYILAN KAPALI ve yalnızca PC'den açılır (mobil ekran aç · mobil kamera aç · mobil dosyalar aç · kapatmak için "kapat" · mobil izinler);
+   anahtar çalınsa bile telefon bunları kendisi açamaz. Telefon bakınca PC'de bildirim düşer. Ekran varsayılan olarak yalnızca izlenir (fare/klavye ayrı, süreli bir izindir: aşağıya bakın); dosyalar salt okunur, yalnızca Masaüstü/İndirilenler/Belgeler/Resimler/Videolar/Müzik,
+   anahtar/şifre benzeri dosyalar ve ~/.jarvis verilmez. Kapatma/yeniden başlatma bilerek yok. "mobil çal" telefonu çaldırır.
+   Mikrofon, konum ve sayfa bildirimi tarayıcıda yalnızca HTTPS'te çalışır: ücretsiz Tailscale ile "mobil https" rehberini izleyin. Uygulama kapalıyken bildirim için ntfy (HTTPS gerekmez, varsayılan KAPALI).
+   Güvenlik: telefon yalnızca yerel ağ/Tailscale + anahtar; yama uygulama, script ekleme, silme işlemleri telefonda da onay sorar; telefondan gelen dosyalar asla üzerine yazılmaz, çalıştırılabilirlere .engelli eklenir.
+ - SANAL FARE VE KLAVYE (telefon): PC ekranını canlı görürken dokunup tıklayabilir, yazabilir, kısayol/medya tuşu basabilirsiniz. VARSAYILAN KAPALI; yalnızca PC'den açılır ve SÜRELİDİR:
+   "mobil kontrol aç" (10 dk; "mobil kontrol aç 5" gibi süre verilir) · "mobil kontrol kapat" · "mobil kontrol durum". Süre bitince kendiliğinden kapanır, telefon yalnızca kapatabilir; açıkken PC'de bildirim düşer;
+   fare ekran köşesine götürülürse (pyautogui) acil durdurma; riskli kısayollar (Alt+F4, Win+R, Ctrl+Alt+Del …) engelli; yazılan metin kayda geçmez. UAC/kilit ekranı gibi güvenli masaüstleri kontrol edilemez.
+   "ŞURAYA TIKLA" (Gemini): telefonda "kapat düğmesine tıkla" yazın; ekranı görüp hedefi bulur, önce önizleme gösterir. Bunun için "mobil kontrol bulut aç" gerekir (ekran görüntüsü Google'a gider); kapalıyken yalnızca yerel Ollama görü modeli denenir.
+ - İNSANSI SES: Jarvis'in sesi artık nöral (Edge): "ses kadın" (Emel) · "ses erkek" (Ahmet) · "ses hızı 10" · "ses perdesi -5" · "ses samimi|resmi" (samimi: yanıtlar doğal konuşmaya çevrilir, sayılar/kısaltmalar okunur yazılır) · "ses durum" · "ses dene".
+   Gerekli paket: "insansı ses kur" (pip install edge-tts, internet gerekir). Yoksa/çevrimdışıysa otomatik Windows sesine düşer.
+ - YETKİ VE GÜVENLİK (141): her komut risk seviyesine göre sınıflanır — 0 güvenli · 1 düşük · 2 orta · 3 YÜKSEK (silme, kapatma, sistem ayarı, kod değiştirme, mesaj/WhatsApp, adb) · 4 KRİTİK (biçimlendirme, toplu silme).
+   3 ve üstü önce sorar: "onayla" / "vazgeç" (90 sn); KRİTİK için ekrandaki kodla "onayla <kod>". Telefondan gelen YÜKSEK komutlar her modda onay ister (telefon ekranında da onay düğmesi çıkar), KRİTİK telefondan yapılamaz.
+   Her işlem ÖNCE/SONRA kaydedilir ("güvenlik kayıt"; anahtar/şifre gizlenir) ve YÜKSEK işlemlerden önce otomatik GERİ ALMA NOKTASI alınır ("noktalar" · "nokta oluştur" · "noktaya dön son" — dönmeden önce mevcut durum da noktaya alınır).
+   "güvenlik seviye <komut>" bir komutun seviyesini söyler (çalıştırmaz) · "güvenlik mod standart|sıkı|gevşek" · "güvenlik özet". Noktaları yalnızca siz silersiniz ("nokta sil <no> onay").
+ - HAFIZA DÜZENLEYİCİ (142): "hafıza düzenle" — tüm hafıza (ajan bilgileri, öğrenilenler, notlar, profil) konuya göre gruplanır, önem (★●○) ve tarihe göre sıralanır; "hafıza çelişki" eski/yeni bilgi çelişkisini bulur (şehir, isim, favori, farklı sayı, olumsuz/değişim);
+   "hafıza temizlik" gereksiz bilgileri önerir (yinelenen, süresi geçmiş, kullanılmayan); "hafıza bağlantı [konu]" geçmiş konuşma/not/bilgiler arasında bağlantı kurar; "hafıza sabitle <no>" · "hafıza ara <kelime>" · "hafıza arşiv".
+   HİÇBİR ŞEY KENDİLİĞİNDEN SİLİNMEZ: çözüm/temizlik yalnızca sizin komutunuzla uygulanır, silmek yerine arşive taşır ("hafıza geri getir <no>") ve önce geri alma noktası alınır. Çelişki "derin" modda Ollama/Gemini'ye danışır (yalnızca siz isterseniz).
+ - OTONOM GÖREV YÖNETİCİSİ (143): "hedef 12 GB ekran kartına uygun en iyi yerel modeli bul ve öner" → 2-6 aşamaya bölünür (her birinin başarı ölçütüyle), her aşamayı uygun ajan yapar (araştırma/genel/dosya/web/ekran), sonuç doğrulanır
+   (otomatik: ajan bitti mi, sonuç boş/kısa mı, kaç kaynak okundu, dosya var mı + yapay zekâ: ölçüt karşılandı mı), eksikse geri bildirimle bir kez daha dener, yine olmazsa DURUR (sonraki aşamaları boşuna çalıştırmaz).
+   "hedef plan <metin>" yalnızca planı gösterir · "hedef onayla" · "hedef durum" · "hedefler" · "hedef tekrar <aşama>" · "hedef devam" · "hedef iptal" · "hedef sonuç". Ekran/web/dosya ajanı içeren planlar önce onay ister; ajanların riskli adımları ayrıca onay ister.
+   Rapor: ~/.jarvis/hedefler/h001_rapor.md. Aynı anda tek hedef çalışır. Yapay zekâ yoksa kural tabanlı basit plan yapar ve doğrulama yalnızca otomatik denetimle sınırlı kalır (raporda belirtilir).
+ - TEST LABORATUVARI (144): "testleri çalıştır" — Jarvis'in DİSKTEKİ güncel kodunu ayrı bir işlemde, boş sanal klasörde sınar (gerçek hafızanıza/ayarınıza dokunmaz): modül (derleme, kritik işlevler, isim çakışması, kaybolan işlev, dispatch, yardım, telefon sayfası JS),
+   bağlantı (telefon köprüsü ve kimlik/izin kapıları; canlı: internet, Ollama, Gemini anahtarı, ntfy), hafıza (yaz/oku, düzenleyici, geri alma noktası, bozuk JSON), komut (sık komutlar, güvenlik sınıfları ve kapısı), hata senaryoları (bozuk girdi, istisna, yapay zekâ yokken).
+   Önceki turda geçen bir test şimdi başarısızsa "BOZULAN ÖZELLİK" diye işaretlenir. Parça dosyaları değişince (güncelleme, Hata Odası yaması) 30 sn sonra KENDİLİĞİNDEN çalışır; "test lab durum|ayrıntı|geçmiş|bağlantı|kabul et|otomatik aç|kapat".
+ - UNITY ODASI ZEKÂSI: unity proje (projeni okur: sürüm, URP/HDRP, girdi sistemi, paketler, betikler, kod tarzı; robotlar buna uyar) · unity plan <büyük istek> ya da odada "plan: <istek>"
+   (en çok 5 aşama; sahne aşamaları ayrı JV:: kökü, script aşaması onayını bekler; biri başarısızsa durur) · unity öz kontrol aç|kapat (sahne kurulunca ekran görüntüsüne bakıp en çok 2 kez düzeltir)
+   · unity script doğrula aç|kapat (onayladığın script eklenince Unity derlemesini izler, hata varsa düzeltir, düzelmezse yalnızca kendi eklediği dosyayı geri alır).
+ - UNITY HATA ODASI: Unity konsolundaki derleme hataları C# dosyasında incelenir; onayınızla yama yazılır, Unity derlemesi doğrulanır, bozulursa otomatik geri alınır. Köprü v3 için bir kez daha: unity kur "<proje>".
+ - AÇILIŞTA SES SAYFASI    : BASLAT.bat ile Jarvis açılınca ses sayfası kendiliğinden açılır ("SESİ BAŞLAT"a basmak gerekmez). "otomatik ses kapat" / "otomatik ses aç" / "otomatik ses" (durum).
+ - ESP32 (jarvis/esp32/): "esp32 kurulum" → anahtarla doldurulmuş Arduino kodunun yolunu verir; şema BAGLANTI.txt (lehimsiz). Tuş/joystick/IR/mesafe → komut ("esp32 eşle buton1 saat kaç"); hatırlatma/hata/görev bitti → LED + buzzer; IR kumanda öğrenme/gönderme. ESP32 bağlanmıyorsa "esp32 tanı" nedenini söyler; kart ışıkları: sarı sabit = Wi-Fi var ama Jarvis yok, yeşil sabit = Jarvis'e ulaşıldı, kırmızı yanıp söner = ulaşılamıyor (yazılım 1.1).
+ - ÖĞRENME DEFTERİ: serbest cümleler komuta bir kez çevrilince kaydedilir (sonra model çağrısı yok), "yanlış anladın" ile unutulur, "şunu öğren: cümle = komut"; Hata Odası çözdüğü hataları ders olarak saklar; "bundan sonra kısa cevap ver" gibi tercihler; sık/saatli komutlar için alışkanlık ÖNERİSİ (kabul etmeden bir şey kurmaz). "öğrenme defteri" ile bakın.
+ - SOHBET HAFIZASI: Jarvis tek bir sürekli sohbet yürütür (Ollama ve Gemini aynı geçmişi görür); uzun konuşmalar otomatik özetlenip kaydedilir, yeniden açınca hatırlar. "neyi konuşuyorduk" · "sohbeti unut onay".
+ - Sesli: "araştır ..." ifadeleri görev başlatır
+
+Sorun olursa: python jarvis.py --kontrol  (eksikleri listeler)

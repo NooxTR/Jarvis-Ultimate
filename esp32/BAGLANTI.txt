@@ -1,0 +1,80 @@
+J.A.R.V.I.S ESP32 — BAĞLANTI ŞEMASI (LEHİMSİZ, BREADBOARD)
+=============================================================
+Gerekli parçalar: ESP32 (klasik), IR alıcı/verici, HC-SR04, 2 joystick, pasif buzzer, LED, buton, direnç, jumper.
+(Hepsi isteğe bağlıdır; elinizdekileri bağlamanız yeterli. Servo ve ekran kullanılmaz.)
+
+NOT: Kartta "D25" yazan pin = GPIO25. TX2 = GPIO17, RX2 = GPIO16, VP = GPIO36, VN = GPIO39.
+
+GENEL KURAL
+ • Tüm GND'leri ortak yapın: ESP32 GND → breadboard'un (−) rayı. Her parçanın GND'si o raya gider.
+ • ESP32'yi breadboard'a oturtun (iki yana taşıyorsa bir sıra pin boş kalır; jumper'ı kartın pinine, breadboard'un aynı sütununa takın).
+ • Joystick/HC-SR04 gibi pinli modülleri breadboard'a dişi-erkek jumper ya da doğrudan pinleriyle takabilirsiniz; lehim gerekmez.
+ • Önce USB ile besleyin; üstte yazan "3V3" 3.3 volt, "VIN" (bazı kartlarda "5V") 5 volt verir.
+
+PİN TABLOSU
+ ┌──────────────────────┬───────────────────────────────────────────────────────────────┐
+ │ Parça                │ Bağlantı                                                      │
+ ├──────────────────────┼───────────────────────────────────────────────────────────────┤
+ │ Kırmızı LED          │ GPIO25 → 220Ω → LED uzun bacak(+); kısa bacak(−) → GND        │
+ │ Sarı LED             │ GPIO26 → 220Ω → LED(+); LED(−) → GND                          │
+ │ Yeşil LED            │ GPIO27 → 220Ω → LED(+); LED(−) → GND                          │
+ │ Pasif buzzer         │ (+) → GPIO23 ; (−) → GND   (aktif değil PASİF olanı)          │
+ │ Buton 1              │ bir ucu GPIO32, diğer ucu GND (iç pull-up kullanılır)         │
+ │ Buton 2              │ bir ucu GPIO33, diğer ucu GND                                 │
+ │ HC-SR04 VCC          │ VIN (5V)                                                      │
+ │ HC-SR04 GND          │ GND                                                           │
+ │ HC-SR04 TRIG         │ GPIO17 (kartta TX2)                                                     │
+ │ HC-SR04 ECHO         │ !! 5V çıkış verir — doğrudan bağlamayın (aşağıya bakın) → GPIO16 (kartta RX2) │
+ │ IR alıcı (VS1838B)   │ OUT → GPIO19 ; VCC → 3V3 ; GND → GND (pin sırası modüle göre değişir, yazısına bakın) │
+ │ IR verici LED        │ GPIO4 → 100Ω → IR LED(+) ; IR LED(−) → GND                    │
+ │ IR engel sensörü     │ OUT → GPIO18 (D18) ; VCC → 3V3 ; GND → GND (mavi vida = menzil) │
+ │ Joystick 1           │ VRx → GPIO34 ; VRy → GPIO35 ; SW → GPIO14 ; +5V → 3V3 ; GND → GND │
+ │ Joystick 2           │ VRx → GPIO36 (VP) ; VRy → GPIO39 (VN) ; SW → GPIO13 ; +5V → 3V3 ; GND → GND │
+ └──────────────────────┴───────────────────────────────────────────────────────────────┘
+
+HC-SR04 ECHO (ÖNEMLİ — ESP32 pinleri 3.3V'a dayanır)
+   ECHO ──[1kΩ]──┬── GPIO16
+                 └──[2kΩ]── GND
+   (2kΩ yoksa iki adet 1kΩ'yi seri bağlayıp 2kΩ yapın.) Bu bölücü 5V'u yaklaşık 3.3V'a indirir.
+   Direnç yoksa: HC-SR04 VCC'yi VIN yerine 3V3'e bağlayıp ECHO'yu doğrudan bağlamayı deneyin (bazı modüller 3.3V'ta ölçmez).
+   ECHO 5V'taysa (VIN beslemesi) dirençsiz bağlamayın.
+   "3.3V uyumlu" HC-SR04 (HC-SR04P / RCWL-1601) varsa VCC'yi 3V3'e bağlayıp bölücüsüz kullanabilirsiniz.
+
+JOYSTICK NOTU
+   Joystick modülünün "+5V" ucunu ESP32'nin 3V3 pinine bağlıyoruz: analog değerler ESP32 için güvenli kalır (0–3.3V).
+   Yukarı/aşağı/sol/sağ + basma (SW) olarak ayrı olaylar üretir (joy1_yukari, joy1_buton…). Yönler ters çıkarsa
+   kodda joyTara() içindeki iki karşılaştırmayı değiştirin ya da Jarvis'te olay adlarını istediğiniz komuta eşleyin.
+
+KURULUM
+ 1) Jarvis'te:  esp32 kurulum        → anahtarla doldurulmuş jarvis_esp32.ino dosyasının yolunu söyler.
+ 2) Arduino IDE → Kart yöneticisinden "esp32 (Espressif)" kurulu olsun; Kütüphane yöneticisinden "IRremoteESP8266" kurun.
+ 3) Dosyanın başındaki WIFI_SSID / WIFI_PASS'i doldurun, kart: "ESP32 Dev Module", yükleyin.
+    (Yükleme sırasında bağlanmazsa kartın "BOOT" düğmesine basılı tutun.)
+ 4) Jarvis'te:  esp32 test            → yeşil LED yanıp sönmeli, kısa melodi çalmalı.
+ 5) Jarvis'te:  esp32 durum           → kart "göründü" demeli.
+ 6) Bir tuşa basın → esp32 son olay → olay adını görün → esp32 eşle buton1 saat kaç  gibi komuta bağlayın.
+
+ENGEL SENSÖRÜ (FC-51 / MH-B, tek modülde alıcı+verici LED, mavi vidalı)
+   Kumanda öğrenip gönderemez; önüne el/engel gelince 'engel' olayı üretir:  esp32 eşle engel günaydın
+   Menzili mavi vidayla ayarlayın (≈2–30 cm). TV kumandası için ayrıca VS1838B alıcı + IR verici LED gerekir.
+
+NELER YAPAR
+ • Hatırlatıcı zamanı gelince sarı LED yanıp söner + alarm melodisi; Hata Odası'nda yeni hata → kırmızı LED + hata melodisi; görev bitince yeşil LED + onay melodisi.
+ • Joystick 1 varsayılan: yukarı/aşağı = ses, sağ/sol = sonraki/önceki parça, basma = oynat/duraklat.
+ • Mesafe sensörü: "esp32 mesafe". Uzun süre uzaktaysanız ve yaklaşırsanız "yaklasma" olayı üretir
+   (örn. esp32 eşle yaklasma günaydın  → her gelişinizde selam).
+ • IR: "esp32 ir öğren tv_ac" deyip TV kumandasının tuşuna basın; sonra "esp32 ir gönder tv_ac" ya da
+   esp32 eşle buton2 esp32 ir gönder tv_ac  (IR LED'i TV'ye doğrultun; transistörsüz menzil ≈ 1–3 m).
+ • Güvenlik: yalnızca yerel ağ + anahtar. Tuşlara kapatma/silme/para gibi riskli komutlar bağlanamaz.
+
+SORUN GİDERME
+ • Kart görünmüyor: SSID/şifre, 2.4 GHz Wi-Fi olduğundan (ESP32 5 GHz'i desteklemez) emin olun; Jarvis'in güvenlik duvarında 8790 portuna yerel ağdan izin verin.
+ • Jarvis IP'si değişti: "esp32 kurulum" ile dosyayı yeniden üretip yükleyin (modeme sabit IP atamanız önerilir).
+ • Yükleme hatası "Failed to connect": BOOT düğmesine basılı tutun.
+ • Joystick/mesafe değerleri saçmaysa GND'lerin ortak olduğunu kontrol edin.
+
+ IŞIK ANLAMLARI (yazılım 1.1)
+ • Sarı yanıp söner        → Wi-Fi'ye bağlanıyor
+ • Sarı SABİT + kısa bip   → Wi-Fi tamam, ama Jarvis'e HENÜZ ulaşılmadı
+ • Yeşil SABİT + çift bip  → Jarvis'e ulaşıldı (bağlantı tamam)
+ • Kırmızı yanıp söner     → Wi-Fi var ama Jarvis'e ulaşılamıyor → PC'de "esp32 tanı" yazın; Arduino Seri Monitör (115200) nedeni yazar
